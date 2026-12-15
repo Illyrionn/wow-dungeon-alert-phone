@@ -1,0 +1,99 @@
+NOTIFICATION TÉLÉPHONE QUAND UN DONJON WOW EST PRÊT
+====================================================
+
+ÉTAPE 1 - Installer Python (une seule fois)
+-------------------------------------------
+Télécharge Python sur https://www.python.org/downloads/
+Pendant l'installation, COCHE la case "Add python.exe to PATH".
+
+ÉTAPE 2 - Installer les dépendances (une seule fois)
+----------------------------------------------------
+Dans l'explorateur, ouvre le dossier wow-notif, clique dans la barre d'adresse,
+tape "cmd" puis Entrée. Dans la fenêtre noire, tape :
+
+    pip install -r requirements.txt
+
+ÉTAPE 3 - Configurer ton téléphone
+----------------------------------
+1. Installe l'appli gratuite "ntfy" (App Store ou Google Play).
+2. Dans l'appli : "+" puis "S'abonner à un sujet" (Subscribe to topic).
+3. Saisis EXACTEMENT le même nom que NTFY_TOPIC dans wow_notif.py.
+4. Autorise les notifications pour l'appli.
+
+ÉTAPE 4 - Choisir ton nom de canal
+----------------------------------
+Ouvre wow_notif.py avec le Bloc-notes et change la ligne :
+
+    NTFY_TOPIC = "wow-donjon-CHANGE-MOI-12345"
+
+par un nom que toi seul connais (lettres, chiffres, tirets). N'importe qui
+connaissant ce nom pourrait lire tes notifications, donc évite un nom simple.
+
+ÉTAPE 5 - Tester les notifications
+----------------------------------
+Dans la fenêtre cmd :
+
+    python wow_notif.py --test
+
+Ton téléphone doit sonner. Sinon, vérifie le nom du canal (étape 3 et 4).
+
+ÉTAPE 6 - Créer l'image du bouton (bouton.png)
+----------------------------------------------
+Le script a besoin de savoir à quoi ressemble ta popup "Donjon prêt".
+
+1. Lance WoW en mode FENÊTRÉ ou FENÊTRÉ PLEIN ÉCRAN
+   (Système > Graphismes > Mode d'affichage). Le plein écran exclusif
+   ne peut pas être surveillé.
+2. Mets-toi en file pour un donjon et attends que la popup apparaisse.
+   Astuce : pour t'entraîner sans attendre, tu peux aussi capturer une
+   popup de ta file précédente.
+3. Quand la popup est affichée, appuie sur Windows + Maj + S et découpe
+   UNIQUEMENT le bouton "Entrer dans le donjon" (ou le titre de la popup),
+   une petite zone avec du texte, sans fond de décor autour.
+4. Ouvre Paint, colle (Ctrl+V) et enregistre sous le nom
+   bouton.png dans le dossier wow-notif.
+
+IMPORTANT : fais la capture avec le même réglage d'interface (échelle de l'UI)
+et la même résolution que quand tu joueras.
+
+ÉTAPE 7 - Lancer la surveillance
+--------------------------------
+Dans la fenêtre cmd :
+
+    python wow_notif.py
+
+Laisse la fenêtre ouverte pendant que tu joues. Ctrl+C pour arrêter.
+
+SI ÇA NE DÉTECTE PAS
+--------------------
+- Baisse SEUIL dans wow_notif.py (0.70 par exemple).
+- Refais bouton.png avec une zone plus petite et plus nette.
+- Vérifie que WoW est bien en fenêtré / fenêtré plein écran.
+- Vérifie que la popup n'est pas masquée par une autre fenêtre.
+
+SI ÇA NOTIFIE À TORT
+--------------------
+- Augmente SEUIL (0.90 par exemple).
+- Prends une zone plus spécifique (avec du texte) pour bouton.png.
+
+
+NOTIFICATION "FILE LANCÉE" (file.png) - OPTIONNEL
+-------------------------------------------------
+Pour être aussi prévenu quand tu lances une file d'attente :
+
+1. Mets-toi en file pour un donjon.
+2. Repère ce qui s'affiche alors à l'écran : l'icône en forme d'oeil près de
+   la minicarte, ou le petit cadre "Statut de la file".
+3. Fais une capture (Windows + Maj + S) de cette icône ou de ce cadre,
+   le plus petit et le plus net possible.
+4. Enregistre-la sous file.png dans le dossier wow-notif.
+
+Sans file.png, le script ne notifie que "donjon prêt".
+
+RÉGLER LA DÉTECTION
+-------------------
+    python wow_notif.py --scores
+
+Affiche en direct deux scores (pret et file), entre 0 et 1. Regarde le score
+quand l'élément est visible et quand il ne l'est pas, puis mets SEUIL_PRET /
+SEUIL_FILE dans wow_notif.py entre les deux valeurs.
