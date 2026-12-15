@@ -23,7 +23,7 @@ import numpy as np
 import requests
 
 # ---------------------------------------------------------------- RÉGLAGES --
-NTFY_TOPIC = "wow-donjon-def"
+NTFY_TOPIC = "wow-donjon-CHANGE-MOI-12345"
 
 DOSSIER = Path(__file__).parent
 IMG_PRET = DOSSIER / "bouton.png"   # popup "Donjon prêt" (obligatoire)
